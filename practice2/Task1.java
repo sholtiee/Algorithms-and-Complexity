@@ -53,32 +53,4 @@ public class Task1 {
         // не все вершины извлечены, значит остался цикл
         return size == n ? order : null;
     }
-
-    // Своя очередь на массиве (первым пришел - первым вышел).
-    // Каждая вершина попадает в очередь не больше одного раза,
-    // поэтому массива длины n хватает и сдвигать элементы не нужно.
-    static class IntQueue {
-        private final int[] data; // сами элементы
-        private int head = 0;     // индекс элемента, который выйдет следующим
-        private int tail = 0;     // индекс, куда запишется следующий элемент
-
-        IntQueue(int capacity) {
-            data = new int[capacity];
-        }
-
-        // положить в конец очереди
-        void add(int x) {
-            data[tail++] = x;
-        }
-
-        // взять из начала очереди
-        int poll() {
-            return data[head++];
-        }
-
-        // очередь пуста, когда все записанные элементы уже взяты
-        boolean isEmpty() {
-            return head == tail;
-        }
-    }
 }
