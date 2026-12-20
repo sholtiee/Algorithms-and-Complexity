@@ -1,4 +1,4 @@
-package practice1;
+package practice2;
 
 import java.util.Arrays;
 

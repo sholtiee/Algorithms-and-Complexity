@@ -12,13 +12,10 @@ done
 
 number=${1:-all}
 case "$number" in
-    all) for i in {1..7}; do "$0" "$i"; done; exit ;;
-    1) dir=complexity ;;
-    2) dir=practice1 ;;
-    3) dir=practice4 ;;
-    4) dir=practice3 ;;
+    all) for i in {2..7}; do "$0" "$i"; done; exit ;;
+    2|3|4) dir="practice$number" ;;
     5|6|7) dir="practice$number/src/main/java" ;;
-    *) echo "Запуск: ./demo.sh [1–7]"; exit 1 ;;
+    *) echo "Запуск: ./demo.sh [2–7]"; exit 1 ;;
 esac
 
 echo "=== Практика $number ===" >&2
@@ -29,7 +26,6 @@ javac -encoding UTF-8 --release 17 -d "$classes" @"$classes/sources.txt"
 run() { java -cp "$classes" "$@"; }
 
 case "$number" in
-    1) run complexity.Main ;;
     2|3|4)
         if [[ -n ${2:-} ]]; then
             run "$dir.$2" "${@:3}"

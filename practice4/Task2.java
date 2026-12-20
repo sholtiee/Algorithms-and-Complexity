@@ -1,13 +1,8 @@
 package practice4;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Scanner;
-import java.util.StringJoiner;
 
-// Задача 2.2. Авиабилеты. Алгоритм Дейкстры с двоичной кучей
-// Сложность O(n + m log(m + 1)), память O(n + m)
+// Сумма баллов. Время O(n * (target + 1)), память O(target + 1).
 public class Task2 {
 
     public static void main(String[] args) throws java.io.IOException {
@@ -16,18 +11,11 @@ public class Task2 {
             return;
         }
 
-        System.out.println("Авиабилеты:");
-        example("""
-                4 5 0
-                0 1 100
-                0 2 20
-                2 1 30
-                1 3 10
-                2 3 100
-                """, "0 50 20 60");
+        System.out.println("Набрать 11 баллов:");
+        example("4 11\n2 5 6 9", "YES");
 
-        System.out.println("Нет рейса до города 2:");
-        example("3 1 0\n0 1 7", "0 7 INF");
+        System.out.println("Нельзя взять тройку дважды:");
+        example("2 6\n3 4", "NO");
     }
 
     static void example(String input, String expected) {
@@ -40,47 +28,18 @@ public class Task2 {
 
     static String solve(Scanner in) {
         int n = in.nextInt();
-        int m = in.nextInt();
-        int s = in.nextInt();
+        int target = in.nextInt();
+        // dp[s] — можно ли получить сумму s из уже рассмотренных задач.
+        boolean[] dp = new boolean[target + 1];
+        dp[0] = true;
 
-        List<List<int[]>> adj = new ArrayList<>();
         for (int i = 0; i < n; i++) {
-            adj.add(new ArrayList<>());
-        }
-        for (int i = 0; i < m; i++) {
-            int u = in.nextInt();
-            int v = in.nextInt();
-            int w = in.nextInt();
-            if (w < 0) throw new IllegalArgumentException("Отрицательная длительность рейса");
-            adj.get(u).add(new int[]{v, w});
-        }
-
-        long inf = Long.MAX_VALUE;
-        long[] dist = new long[n];
-        Arrays.fill(dist, inf);
-        dist[s] = 0;
-
-        MinHeap heap = new MinHeap();
-        heap.add(0, s);
-        while (!heap.isEmpty()) {
-            long d = heap.peekDist();
-            int u = heap.poll();
-            // Более короткий маршрут уже найден, старую запись пропускаем.
-            if (d > dist[u]) continue;
-            for (int[] edge : adj.get(u)) {
-                int v = edge[0];
-                int w = edge[1];
-                if (d + w < dist[v]) {
-                    dist[v] = d + w;
-                    heap.add(dist[v], v);
-                }
+            int value = in.nextInt();
+            // Идём с конца, чтобы не взять одну задачу дважды.
+            for (int s = target; s >= value; s--) {
+                dp[s] = dp[s] || dp[s - value];
             }
         }
-
-        StringJoiner result = new StringJoiner(" ");
-        for (long d : dist) {
-            result.add(d == inf ? "INF" : String.valueOf(d));
-        }
-        return result.toString();
+        return dp[target] ? "YES" : "NO";
     }
 }

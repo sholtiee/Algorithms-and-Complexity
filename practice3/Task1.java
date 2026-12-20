@@ -2,7 +2,8 @@ package practice3;
 
 import java.util.Scanner;
 
-// Пещера. Время O(rows * cols), память O(cols).
+// Задача 1.6. Роботы на поле. Поиск в ширину (BFS)
+// Сложность O(h * w), память O(h * w)
 public class Task1 {
 
     public static void main(String[] args) throws java.io.IOException {
@@ -11,44 +12,78 @@ public class Task1 {
             return;
         }
 
-        System.out.println("Пещера:");
+        System.out.println("Робот на поле:");
         example("""
-                3 3
-                ...
-                ##.
-                ...
-                """, "1");
+                5 6
+                S...#.
+                ##..#.
+                ...##.
+                .#....
+                ......
+                """, "reachable=23 maxDistance=11");
 
-        System.out.println("Все пути перекрыты:");
+        System.out.println("Старт окружён стенами:");
         example("""
                 2 2
-                .#
+                S#
                 #.
-                """, "0");
+                """, "reachable=1 maxDistance=0");
     }
 
     static void example(String input, String expected) {
         System.out.println(input.strip());
-        String answer = String.valueOf(solve(new Scanner(input)));
+        String answer = solve(new Scanner(input));
         System.out.println("Ответ: " + answer);
         if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
         System.out.println();
     }
 
-    static long solve(Scanner in) {
-        int rows = in.nextInt();
-        int cols = in.nextInt();
-        long[] dp = new long[cols];
-        dp[0] = 1;
+    static String solve(Scanner in) {
+        int h = in.nextInt();
+        int w = in.nextInt();
+        char[][] field = new char[h][];
+        for (int r = 0; r < h; r++) {
+            field[r] = in.next().toCharArray();
+        }
 
-        for (int r = 0; r < rows; r++) {
-            String row = in.next();
-            for (int c = 0; c < cols; c++) {
-                // До обновления dp[c] хранит пути сверху, а dp[c - 1] уже слева.
-                if (row.charAt(c) == '#') dp[c] = 0;
-                else if (c > 0) dp[c] += dp[c - 1];
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
+
+        int[][] dist = new int[h][w];
+        IntQueue queue = new IntQueue(h * w);
+        for (int r = 0; r < h; r++) {
+            for (int c = 0; c < w; c++) {
+                dist[r][c] = -1;
+                if (field[r][c] == 'S') {
+                    dist[r][c] = 0;
+                    queue.add(r * w + c);
+                }
             }
         }
-        return dp[cols - 1];
+
+        // В очереди клетки идут по слоям: первый путь до клетки кратчайший.
+        int reachable = 0;
+        int maxDistance = 0;
+        while (!queue.isEmpty()) {
+            int cell = queue.poll();
+            int r = cell / w;
+            int c = cell % w;
+            reachable++;
+            maxDistance = Math.max(maxDistance, dist[r][c]);
+            for (int k = 0; k < 4; k++) {
+                int nr = r + dr[k];
+                int nc = c + dc[k];
+                if (nr < 0 || nr >= h || nc < 0 || nc >= w) {
+                    continue;
+                }
+                if (field[nr][nc] == '#' || dist[nr][nc] != -1) {
+                    continue;
+                }
+                dist[nr][nc] = dist[r][c] + 1;
+                queue.add(nr * w + nc);
+            }
+        }
+
+        return "reachable=" + reachable + " maxDistance=" + maxDistance;
     }
 }

@@ -1,4 +1,4 @@
-package practice4;
+package practice3;
 
 public class IntQueue {
     private final int[] data;

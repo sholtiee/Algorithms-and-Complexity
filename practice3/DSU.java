@@ -1,4 +1,4 @@
-package practice4;
+package practice3;
 
 public class DSU {
     private final int[] parent;

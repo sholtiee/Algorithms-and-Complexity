@@ -1,4 +1,4 @@
-package practice4;
+package practice3;
 
 public class MinHeap {
     private long[] dist = new long[8];

@@ -1,10 +1,9 @@
 package practice4;
 
-import java.util.Arrays;
 import java.util.Scanner;
+import java.util.StringJoiner;
 
-// Задача 3.4. Сеть датчиков. Алгоритм Краскала с DSU
-// Сложность O(n + m log(m + 1)), память O(n + m)
+// Рюкзак 0/1. Время и память O(n * (W + 1)).
 public class Task3 {
 
     public static void main(String[] args) throws java.io.IOException {
@@ -13,23 +12,17 @@ public class Task3 {
             return;
         }
 
-        System.out.println("Сеть датчиков с петлёй:");
+        System.out.println("Рюкзак: ценность и индексы:");
         example("""
+                4 7
+                1 1
                 3 4
-                0 0 0
-                0 1 5
-                1 2 6
-                0 2 20
-                """, "cost=11 edges=2");
+                4 5
+                5 7
+                """, "9\n1 2");
 
-        System.out.println("Два кабеля между датчиками 0 и 1:");
-        example("""
-                3 4
-                0 0 1
-                0 1 8
-                0 1 2
-                1 2 3
-                """, "cost=5 edges=2");
+        System.out.println("Пустой рюкзак:");
+        example("1 0\n2 5", "0\n");
     }
 
     static void example(String input, String expected) {
@@ -42,27 +35,38 @@ public class Task3 {
 
     static String solve(Scanner in) {
         int n = in.nextInt();
-        int m = in.nextInt();
-        int[][] edges = new int[m][3];
-        for (int i = 0; i < m; i++) {
-            edges[i][0] = in.nextInt();
-            edges[i][1] = in.nextInt();
-            edges[i][2] = in.nextInt();
-        }
+        int capacity = in.nextInt();
+        int[] weight = new int[n];
+        // dp[i][w] — лучшая ценность из первых i предметов при вместимости w.
+        long[][] dp = new long[n + 1][capacity + 1];
 
-        Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
-
-        DSU dsu = new DSU(n);
-        long cost = 0;
-        int count = 0;
-        for (int[] e : edges) {
-            // Петли и рёбра внутри одной компоненты union отклоняет.
-            if (dsu.union(e[0], e[1])) {
-                cost += e[2];
-                count++;
+        for (int i = 1; i <= n; i++) {
+            int mass = in.nextInt();
+            long value = in.nextLong();
+            weight[i - 1] = mass;
+            for (int w = 0; w <= capacity; w++) {
+                // Либо пропускаем предмет, либо кладём его и оставляем w - mass.
+                dp[i][w] = dp[i - 1][w];
+                if (mass <= w) {
+                    dp[i][w] = Math.max(dp[i][w], dp[i - 1][w - mass] + value);
+                }
             }
         }
 
-        return "cost=" + cost + " edges=" + count;
+        // Если без предмета ценность меньше, он точно вошёл в ответ.
+        boolean[] chosen = new boolean[n];
+        int w = capacity;
+        for (int i = n; i > 0; i--) {
+            if (dp[i][w] > dp[i - 1][w]) {
+                chosen[i - 1] = true;
+                w -= weight[i - 1];
+            }
+        }
+
+        StringJoiner indices = new StringJoiner(" ");
+        for (int i = 0; i < n; i++) {
+            if (chosen[i]) indices.add(String.valueOf(i));
+        }
+        return dp[n][capacity] + "\n" + indices;
     }
 }
