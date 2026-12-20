@@ -48,6 +48,7 @@ public class Task4 {
         for (int i = 0; i < n; i++) {
             adj.add(new ArrayList<>());
         }
+        // inDegree[v] — сколько курсов ещё нужно пройти перед курсом v.
         int[] inDegree = new int[n];
         for (int i = 0; i < m && in.hasNextInt(); i++) {
             int prerequisite = in.nextInt();
@@ -56,7 +57,6 @@ public class Task4 {
             inDegree[course]++;
         }
 
-        // Начинаем с курсов без незакрытых зависимостей.
         IntQueue queue = new IntQueue(n);
         for (int v = 0; v < n; v++) {
             if (inDegree[v] == 0) {
@@ -78,6 +78,7 @@ public class Task4 {
             }
         }
 
+        // Если очередь пуста, а курсы остались, среди их зависимостей есть цикл.
         return size == n ? order.toString() : "CYCLE";
     }
 }

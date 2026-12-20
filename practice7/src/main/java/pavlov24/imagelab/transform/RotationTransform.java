@@ -27,6 +27,7 @@ public final class RotationTransform extends AbstractImageTransform {
             for (int x = 0; x < source.width(); x++) {
                 double dx = x - cx;
                 double dy = y - cy;
+                // Ищем исходную точку для каждого пикселя результата, чтобы при повороте не было пропусков.
                 double srcX = cx + dx * cos + dy * sin;
                 double srcY = cy - dx * sin + dy * cos;
                 result.setArgb(x, y, ImageMatrices.bilinear(source, srcX, srcY));

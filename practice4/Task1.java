@@ -39,6 +39,7 @@ public class Task1 {
         int rows = in.nextInt();
         int cols = in.nextInt();
         long[] dp = new long[cols];
+        // В стартовой клетке считаем один путь без шагов.
         dp[0] = 1;
 
         for (int r = 0; r < rows; r++) {

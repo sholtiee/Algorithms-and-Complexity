@@ -35,7 +35,7 @@ public class Task2 {
 
         for (int i = 0; i < n; i++) {
             int value = in.nextInt();
-            // Идём с конца, чтобы не взять одну задачу дважды.
+            // Идём с конца: иначе одна задача на 3 балла сначала даст сумму 3, а затем и 6.
             for (int s = target; s >= value; s--) {
                 dp[s] = dp[s] || dp[s - value];
             }

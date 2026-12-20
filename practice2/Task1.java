@@ -31,7 +31,6 @@ public class Task1 {
         }
 
         for (double val : arr) {
-            // значение вне [0, 1) не подходит, массив не трогаем
             if (!(val >= 0 && val < 1.0)) {
                 return;
             }
@@ -40,6 +39,7 @@ public class Task1 {
             buckets.get(index).add(val);
         }
 
+        // Диапазоны карманов не пересекаются, поэтому достаточно сортировать каждый отдельно.
         int index = 0;
         for (List<Double> bucket : buckets) {
             insertionSort(bucket);

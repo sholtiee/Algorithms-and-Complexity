@@ -29,6 +29,7 @@ public final class Backpropagation {
                                          BatchGradients gradients) {
         double[] outputDelta = CategoricalCrossEntropy.logitsGradient(probabilities, correctClass, batchSize);
         gradients.accumulateOutputLayer(hidden, outputDelta);
+        // Скрытый нейрон влияет на несколько выходов. Складываем их ошибки с весами его связей.
         double[] propagatedDelta = DenseLayerMath.propagateDelta(outputDelta, outputWeights);
         double[] hiddenError = hiddenDelta(propagatedDelta, hidden);
         gradients.accumulateHiddenLayer(input, hiddenError);

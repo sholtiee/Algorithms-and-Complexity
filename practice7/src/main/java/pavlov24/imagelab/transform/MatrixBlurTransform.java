@@ -21,6 +21,7 @@ public final class MatrixBlurTransform extends AbstractImageTransform {
         double[][] a = toGrayMatrix(source);
         double[][] hy = ImageMatrices.averagingMatrix(source.height(), radius);
         double[][] hx = ImageMatrices.averagingMatrix(source.width(), radius);
+        // Hy слева усредняет соседние строки, а Hxᵀ справа — соседние столбцы.
         double[][] vertical = multiply(hy, a, blocked);
         double[][] c = multiply(vertical, ImageMatrices.transpose(hx), blocked);
         return toGrayImage(c);

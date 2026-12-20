@@ -17,6 +17,7 @@ public class MinHeap {
         vertex[size] = v;
         int i = size;
         size++;
+        // Поднимаем новую вершину, пока расстояние до неё меньше, чем до родителя.
         while (i > 0 && dist[(i - 1) / 2] > dist[i]) {
             swap(i, (i - 1) / 2);
             i = (i - 1) / 2;
@@ -30,6 +31,7 @@ public class MinHeap {
     public int poll() {
         int result = vertex[0];
         size--;
+        // На место минимума ставим последний элемент и спускаем его к меньшему из детей.
         dist[0] = dist[size];
         vertex[0] = vertex[size];
         int i = 0;

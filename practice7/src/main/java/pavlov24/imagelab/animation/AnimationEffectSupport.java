@@ -36,6 +36,7 @@ final class AnimationEffectSupport {
     }
 
     static double wave(int x, int width, double progress, double softness) {
+        // Волна проходит чуть дальше правого края, чтобы последний столбец успел проявиться полностью.
         double front = progress * (1 + softness);
         double position = (double) x / Math.max(1, width - 1);
         return smooth((front - position) / softness);

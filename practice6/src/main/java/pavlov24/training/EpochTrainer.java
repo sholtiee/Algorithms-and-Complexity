@@ -49,6 +49,7 @@ public final class EpochTrainer {
             int end = Math.min(start + batchSize, samples.size());
             List<ArrowSample> batch = samples.subList(start, end);
             double loss = network.trainBatch(batch, learningRate);
+            // Последний пакет может быть меньше. Учитываем его по числу примеров.
             totalLoss += loss * batch.size();
         }
         return totalLoss / samples.size();

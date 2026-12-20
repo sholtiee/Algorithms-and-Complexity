@@ -67,6 +67,7 @@ public class Task2 {
             int u = heap.poll();
             // Более короткий маршрут уже найден, старую запись пропускаем.
             if (d > dist[u]) continue;
+            // До u уже нашли минимум. Проверяем, в какие города быстрее лететь через u.
             for (int[] edge : adj.get(u)) {
                 int v = edge[0];
                 int w = edge[1];

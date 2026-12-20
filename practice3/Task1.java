@@ -50,6 +50,7 @@ public class Task1 {
         int[] dc = {0, 0, -1, 1};
 
         int[][] dist = new int[h][w];
+        // В очереди храним одно число r * w + c. Деление на w вернёт строку, остаток — столбец.
         IntQueue queue = new IntQueue(h * w);
         for (int r = 0; r < h; r++) {
             for (int c = 0; c < w; c++) {
@@ -79,6 +80,7 @@ public class Task1 {
                 if (field[nr][nc] == '#' || dist[nr][nc] != -1) {
                     continue;
                 }
+                // Отмечаем клетку сразу, чтобы другой сосед не добавил её в очередь повторно.
                 dist[nr][nc] = dist[r][c] + 1;
                 queue.add(nr * w + nc);
             }

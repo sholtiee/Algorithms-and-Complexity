@@ -24,11 +24,11 @@ public class Task2 {
 
         int max = arr[0];
         for (int val : arr) {
-            // идентификатор вне 0..999999999 не подходит, массив не трогаем
             if (val < 0 || val > 999999999) return;
             max = Math.max(val, max);
         }
 
+        // Сначала сортируем по единицам, затем по десяткам, сотням и т. д.
         for (int place = 1; max / place > 0; place *= 10) {
             countingSortByDigit(arr, place);
         }
@@ -40,6 +40,7 @@ public class Task2 {
             count[(val / place) % 10]++;
         }
 
+        // Накопленные количества задают правую границу группы для каждой цифры.
         for (int digit = 1; digit < 10; digit++) {
             count[digit] += count[digit - 1];
         }

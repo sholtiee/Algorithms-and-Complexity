@@ -94,6 +94,7 @@ public final class DenseNeuralNetwork {
                     outputWeights, batchSize, gradients);
         }
 
+        // Обновляем веса один раз, чтобы все примеры в пакете считались с одними и теми же весами.
         applyUpdate(gradients, learningRate);
         return gradients.meanLoss(batchSize);
     }

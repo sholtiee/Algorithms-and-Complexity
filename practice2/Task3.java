@@ -33,6 +33,7 @@ public class Task3 {
 
         int[] users = new int[levels.length];
         int[] result = new int[levels.length];
+        // Заполняем группы справа налево: последний пользователь своего уровня останется последним.
         for (int i = levels.length - 1; i >= 0; i--) {
             int pos = --count[levels[i]];
             users[pos] = i;

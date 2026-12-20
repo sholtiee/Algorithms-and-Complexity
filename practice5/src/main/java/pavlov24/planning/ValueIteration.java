@@ -60,9 +60,8 @@ public final class ValueIteration {
                     // Maze знает точную модель: следующее состояние и награду.
                     Transition transition = maze.step(state, action);
                     int nextId = maze.idOf(transition.nextState());
-                    // Терминальный переход не продолжает bootstrap через V(goal).
                     double futureValue = transition.terminal() ? 0.0 : values[nextId];
-                    // Bellman optimality update: пробуем действие и оставляем лучшее.
+                    // Сравниваем ходы по награде сейчас и ценности следующей клетки с учётом gamma.
                     double candidate = transition.reward() + gamma * futureValue;
                     bestValue = Math.max(bestValue, candidate);
                 }
@@ -72,8 +71,7 @@ public final class ValueIteration {
                 updates++;
             }
 
-            // Меняем массивы местами только после полного прохода: все состояния
-            // этого sweep используют один и тот же предыдущий набор values.
+            // Обновляем все клетки одновременно, чтобы результат не зависел от порядка обхода.
             double[] previousValues = values;
             values = nextValues;
             nextValues = previousValues;
@@ -84,7 +82,7 @@ public final class ValueIteration {
             }
         }
 
-        // Значения уже рассчитаны; теперь выбираем действие с лучшим Bellman target.
+        // Для каждой клетки запоминаем, куда выгоднее всего пойти.
         Action[] policy = buildGreedyPolicy(values, goalId);
         // Применяем политику от S до G, отдельно защищаясь от возможного цикла.
         Position[] path = followPolicy(policy, goalId);

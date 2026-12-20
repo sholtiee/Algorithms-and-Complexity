@@ -29,7 +29,7 @@ public class Main {
     }
 
     static void compare(Maze maze, long seed) {
-        // Все три метода получают один и тот же лабиринт.
+        // У всех рёбер одинаковый вес, поэтому BFS даёт кратчайший путь для сравнения.
         MazeGraphAdapter graph = new MazeGraphAdapter(maze);
         int start = graph.idOf(maze.start());
         int goal = graph.idOf(maze.goal());
@@ -40,6 +40,7 @@ public class Main {
         QLearningAgent agent = new QLearningAgent(maze, maze.states(), maze.start(),
                 0.5, 0.95, 1.0, 0.995, 0.05, seed);
         QLearningResult q = agent.train(2000, 4 * maze.stateCount());
+        // Процент успеха считаем за всё обучение, а длину пути измеряем уже без случайных ходов.
         double percent = 100.0 * q.successfulEpisodes() / q.episodes();
 
         String row = "| " + maze.rowCount() + "x" + maze.columnCount() + " | " + seed + " | ";

@@ -156,7 +156,7 @@ public final class QLearningAgent {
                 double futureValue = transition.terminal() ? 0.0 : max(qValues[nextId]);
                 double target = transition.reward() + gamma * futureValue;
 
-                // TD-обновление: исправляем оценку только выбранной пары (s, a).
+                // При alpha = 0.5 новая оценка хода — среднее между старой оценкой и target.
                 qValues[stateId][actionId] += alpha * (target - qValues[stateId][actionId]);
                 visits[stateId][actionId]++;
                 episodeReturn += transition.reward();

@@ -14,6 +14,7 @@ public class DSU {
 
     public int find(int x) {
         if (parent[x] != x) {
+            // Сжимаем путь: в следующий раз из x сразу попадём в корень.
             parent[x] = find(parent[x]);
         }
         return parent[x];
@@ -25,6 +26,7 @@ public class DSU {
         if (ra == rb) {
             return false;
         }
+        // Подвешиваем дерево меньшего ранга к большему, чтобы не растить длинные цепочки.
         if (rank[ra] < rank[rb]) {
             parent[ra] = rb;
         } else if (rank[ra] > rank[rb]) {

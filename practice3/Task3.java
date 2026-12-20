@@ -50,6 +50,7 @@ public class Task3 {
             edges[i][2] = in.nextInt();
         }
 
+        // Каждый раз берём самый дешёвый кабель, который соединяет разные компоненты.
         Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
 
         DSU dsu = new DSU(n);

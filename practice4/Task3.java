@@ -45,7 +45,7 @@ public class Task3 {
             long value = in.nextLong();
             weight[i - 1] = mass;
             for (int w = 0; w <= capacity; w++) {
-                // Либо пропускаем предмет, либо кладём его и оставляем w - mass.
+                // Оба варианта берём из предыдущей строки, чтобы не положить предмет дважды.
                 dp[i][w] = dp[i - 1][w];
                 if (mass <= w) {
                     dp[i][w] = Math.max(dp[i][w], dp[i - 1][w - mass] + value);
