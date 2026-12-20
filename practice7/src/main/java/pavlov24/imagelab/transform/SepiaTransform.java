@@ -35,4 +35,14 @@ public final class SepiaTransform extends AbstractImageTransform {
     private int mix(int original, int sepia, double amount) {
         return ImageMatrices.clamp((int) Math.round(original * (1 - amount) + sepia * amount));
     }
+
+    public static void main(String[] args) {
+        ImageData image = ImageData.createRgb(1, 1);
+        image.setArgb(0, 0, new Color(80, 140, 200).getRGB());
+        SepiaTransform sepia = new SepiaTransform();
+        for (double amount : new double[]{0, 0.5, 1}) {
+            ImageData result = sepia.apply(image, Map.of("amount", amount));
+            System.out.printf("Сепия %.0f%%: %s%n", amount * 100, new Color(result.argbAt(0, 0)));
+        }
+    }
 }

@@ -2,35 +2,44 @@ package practice3;
 
 import java.util.Scanner;
 
-// Задача 2. Можно ли набрать ровно target баллов (сумма подмножества)
-// dp[s] - можно ли получить сумму s из уже рассмотренных задач
-// dp[s] = dp[s] или dp[s - value], s перебирается с конца, чтобы задача бралась один раз
-// Сложность O(n * target), память O(target)
+// Сумма баллов. Время O(n * (target + 1)), память O(target + 1).
 public class Task2 {
 
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+    public static void main(String[] args) throws java.io.IOException {
+        if (System.in.available() > 0 || (args.length > 0 && args[0].equals("--stdin"))) {
+            System.out.println(solve(new Scanner(System.in)));
+            return;
+        }
+
+        System.out.println("Набрать 11 баллов:");
+        example("4 11\n2 5 6 9", "YES");
+
+        System.out.println("Нельзя взять тройку дважды:");
+        example("2 6\n3 4", "NO");
+    }
+
+    static void example(String input, String expected) {
+        System.out.println(input.strip());
+        String answer = solve(new Scanner(input));
+        System.out.println("Ответ: " + answer);
+        if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
+        System.out.println();
+    }
+
+    static String solve(Scanner in) {
         int n = in.nextInt();
         int target = in.nextInt();
-        int[] values = new int[n];
-        for (int i = 0; i < n; i++) {
-            values[i] = in.nextInt();
-        }
-
+        // dp[s] — можно ли получить сумму s из уже рассмотренных задач.
         boolean[] dp = new boolean[target + 1];
         dp[0] = true;
+
         for (int i = 0; i < n; i++) {
-            for (int s = target; s >= values[i]; s--) {
-                if (dp[s - values[i]]) {
-                    dp[s] = true;
-                }
+            int value = in.nextInt();
+            // Идём с конца, чтобы не взять одну задачу дважды.
+            for (int s = target; s >= value; s--) {
+                dp[s] = dp[s] || dp[s - value];
             }
         }
-
-        if (dp[target]) {
-            System.out.println("YES");
-        } else {
-            System.out.println("NO");
-        }
+        return dp[target] ? "YES" : "NO";
     }
 }

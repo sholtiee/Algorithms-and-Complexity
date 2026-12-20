@@ -1,5 +1,6 @@
 package pavlov24.imagelab.transform;
 
+import pavlov24.imagelab.ExampleImage;
 import pavlov24.imagelab.model.ImageData;
 
 import java.util.Map;
@@ -16,6 +17,9 @@ public final class RotationTransform extends AbstractImageTransform {
         double angle = Math.toRadians(parameters.get("angle"));
         double cos = Math.cos(angle);
         double sin = Math.sin(angle);
+        // При повороте на 90° или 180° погрешность sin/cos может вывести край за границу.
+        if (Math.abs(cos) < 1e-12) cos = 0;
+        if (Math.abs(sin) < 1e-12) sin = 0;
         double cx = (source.width() - 1) / 2.0;
         double cy = (source.height() - 1) / 2.0;
         ImageData result = ImageMatrices.newRgbImage(source.width(), source.height());
@@ -29,5 +33,12 @@ public final class RotationTransform extends AbstractImageTransform {
             }
         }
         return result;
+    }
+
+    public static void main(String[] args) {
+        ImageData image = ExampleImage.create();
+        ExampleImage.show("Исходная яркость", image);
+        RotationTransform rotation = new RotationTransform();
+        ExampleImage.show("Поворот на 90°", rotation.apply(image, Map.of("angle", 90.0)));
     }
 }

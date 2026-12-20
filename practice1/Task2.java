@@ -1,3 +1,5 @@
+package practice1;
+
 import java.util.Arrays;
 
 // Задание 2: идентификаторы от 0 до 999 999 999, поразрядная сортировка (LSD)
@@ -5,15 +7,16 @@ import java.util.Arrays;
 public class Task2 {
 
     public static void main(String[] args) {
-        int[] arr1 = {100000001, 7, 900000000};
-        System.out.println(Arrays.toString(arr1));
-        sort(arr1);
-        System.out.println(Arrays.toString(arr1));
+        System.out.println("Идентификаторы: поразрядная сортировка");
+        check(new int[]{100000001, 7, 900000000}, new int[]{7, 100000001, 900000000});
+        check(new int[]{42, 420, 402}, new int[]{42, 402, 420});
+    }
 
-        int[] arr2 = {42, 420, 402};
-        System.out.println(Arrays.toString(arr2));
-        sort(arr2);
-        System.out.println(Arrays.toString(arr2));
+    static void check(int[] arr, int[] expected) {
+        System.out.print(Arrays.toString(arr) + " -> ");
+        sort(arr);
+        if (!Arrays.equals(arr, expected)) throw new AssertionError(Arrays.toString(arr));
+        System.out.println(Arrays.toString(arr) + " OK");
     }
 
     public static void sort(int[] arr) {
@@ -42,6 +45,7 @@ public class Task2 {
         }
 
         int[] result = new int[arr.length];
+        // При одинаковой цифре сохраняем порядок с предыдущего прохода.
         for (int i = arr.length - 1; i >= 0; i--) {
             int digit = (arr[i] / place) % 10;
             result[--count[digit]] = arr[i];

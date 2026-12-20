@@ -30,8 +30,19 @@ public final class Softmax {
             sum += probabilities[i];
         }
         for (int i = 0; i < probabilities.length; i++) {
-            probabilities[i] = probabilities[i] / sum;
+            probabilities[i] /= sum;
         }
         return probabilities;
+    }
+
+    public static void main(String[] args) {
+        double[] logits = {1000, 1001, 1002};
+        double[] p = probabilities(logits);
+        double sum = 0;
+        for (int i = 0; i < p.length; i++) {
+            System.out.printf("Оценка %.0f, вероятность %.4f%n", logits[i], p[i]);
+            sum += p[i];
+        }
+        System.out.printf("Сумма вероятностей = %.4f%n", sum);
     }
 }

@@ -4,6 +4,10 @@ import pavlov24.data.ArrowDirection;
 import pavlov24.data.ArrowSample;
 import pavlov24.data.ArrowDataset;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 /**
  * Фасад распознавателя, который соединяет нейросеть, обучение по эпохам и оценку.
  * Swing-интерфейс использует этот класс, не обращаясь напрямую к внутренним вычислениям сети.
@@ -77,4 +81,32 @@ public final class ArrowRecognizer {
 
     /** @return независимый снимок матриц весов для UI */
     public NetworkWeights weightsSnapshot() { return network.weightsSnapshot(); }
+
+    public static void main(String[] args) throws IOException {
+        Path data = Files.isDirectory(Path.of("practice6/data")) ? Path.of("practice6/data") : Path.of("data");
+        ArrowDataset train = ArrowDataset.loadCsv(data.resolve("arrows-train.csv"));
+        ArrowDataset test = ArrowDataset.loadCsv(data.resolve("arrows-test.csv"));
+        ArrowRecognizer model = new ArrowRecognizer(20261124L);
+
+        System.out.println("Обучение: " + train.size() + ", проверка: " + test.size());
+        System.out.println("Эпоха   Ошибка на тесте   Точность");
+        show(0, model.evaluate(test));
+        for (int epoch = 1; epoch <= 30; epoch++) {
+            model.trainEpoch(train, 32, 0.15);
+            if (epoch == 1 || epoch % 5 == 0) show(epoch, model.evaluate(test));
+        }
+
+        System.out.println("Строки — верный ответ, столбцы — ответ сети");
+        System.out.println("         Вверх  Вправо   Вниз  Влево");
+        int[][] counts = model.evaluate(test).confusionMatrix();
+        for (ArrowDirection direction : ArrowDirection.values()) {
+            System.out.printf("%-8s", direction.russianName());
+            for (int count : counts[direction.index()]) System.out.printf("%7d", count);
+            System.out.println();
+        }
+    }
+
+    static void show(int epoch, ArrowMetrics metrics) {
+        System.out.printf("%5d %16.4f %10.1f%%%n", epoch, metrics.crossEntropy(), metrics.accuracy() * 100);
+    }
 }

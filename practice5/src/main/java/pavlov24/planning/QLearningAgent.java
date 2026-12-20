@@ -1,5 +1,8 @@
 package pavlov24.planning;
 
+import pavlov24.core.Maze;
+import pavlov24.core.MazeGenerator;
+import pavlov24.presentation.MazePrinter;
 import pavlov24.core.Action;
 import pavlov24.core.Environment;
 import pavlov24.core.Position;
@@ -256,5 +259,16 @@ public final class QLearningAgent {
         if (!Double.isFinite(value) || value < min || value > max) {
             throw new IllegalArgumentException(name + " должен быть в диапазоне [" + min + ", " + max + "]");
         }
+    }
+
+    public static void main(String[] args) {
+        Maze maze = MazeGenerator.generate(5, 5, 1);
+        QLearningAgent agent = new QLearningAgent(maze, maze.states(), maze.start(),
+                0.5, 0.95, 1.0, 0.995, 0.05, 1);
+        QLearningResult result = agent.train(2000, 4 * maze.stateCount());
+        System.out.println("Q-learning: длина пути = " + result.pathLength());
+        System.out.println("Шагов: " + result.totalSteps());
+        System.out.println("Успешных эпизодов: " + result.successfulEpisodes() + " из " + result.episodes());
+        MazePrinter.printWithPath(maze, result.greedyPath());
     }
 }

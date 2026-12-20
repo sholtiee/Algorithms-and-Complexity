@@ -1,5 +1,7 @@
 package pavlov24.training;
 
+import java.util.Arrays;
+
 /**
  * Базовые вычисления полносвязного слоя без хранения его параметров.
  * Во всех матрицах весов первая размерность соответствует входам,
@@ -64,5 +66,19 @@ public final class DenseLayerMath {
             propagated[i] = sum;
         }
         return propagated;
+    }
+
+    public static void main(String[] args) {
+        double[] input = {2, 3};
+        double[][] weights = {{1, 2}, {3, 4}};
+        double[] bias = {1, 0};
+        double[] delta = {1, -1};
+        double[][] gradient = new double[2][2];
+
+        System.out.println("Вход: " + Arrays.toString(input));
+        System.out.println("Выход: " + Arrays.toString(affine(input, weights, bias)));
+        accumulateWeightGradient(gradient, input, delta);
+        System.out.println("Градиент весов: " + Arrays.deepToString(gradient));
+        System.out.println("Ошибка на входе: " + Arrays.toString(propagateDelta(delta, weights)));
     }
 }

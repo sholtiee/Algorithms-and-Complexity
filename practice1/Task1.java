@@ -1,21 +1,24 @@
+package practice1;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 // Задание 1: координаты пикселей в [0, 1), карманная сортировка
-// Сложность: в среднем O(n), в худшем O(n^2), память O(n)
+// При равномерном распределении в среднем O(n), в худшем O(n^2), память O(n)
 public class Task1 {
 
     public static void main(String[] args) {
-        double[] arr1 = {0.25, 0.10, 0.80, 0.45};
-        System.out.println(Arrays.toString(arr1));
-        sort(arr1);
-        System.out.println(Arrays.toString(arr1));
+        System.out.println("Координаты: карманная сортировка");
+        check(new double[]{0.25, 0.10, 0.80, 0.45}, new double[]{0.10, 0.25, 0.45, 0.80});
+        check(new double[]{0.77, 0.07, 0.70}, new double[]{0.07, 0.70, 0.77});
+    }
 
-        double[] arr2 = {0.77, 0.07, 0.70};
-        System.out.println(Arrays.toString(arr2));
-        sort(arr2);
-        System.out.println(Arrays.toString(arr2));
+    static void check(double[] arr, double[] expected) {
+        System.out.print(Arrays.toString(arr) + " -> ");
+        sort(arr);
+        if (!Arrays.equals(arr, expected)) throw new AssertionError(Arrays.toString(arr));
+        System.out.println(Arrays.toString(arr) + " OK");
     }
 
     public static void sort(double[] arr) {
@@ -32,8 +35,8 @@ public class Task1 {
             if (!(val >= 0 && val < 1.0)) {
                 return;
             }
-            // 0..1 -> 0..s
-            int index = Math.min(s - 1, (int) (val * s));
+            // Например, при 4 карманах координата 0.8 попадает в карман 3.
+            int index = (int) (val * s);
             buckets.get(index).add(val);
         }
 

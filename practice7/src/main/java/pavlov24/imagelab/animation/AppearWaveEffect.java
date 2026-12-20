@@ -1,5 +1,6 @@
 package pavlov24.imagelab.animation;
 
+import pavlov24.imagelab.ExampleImage;
 import pavlov24.imagelab.model.ImageData;
 import pavlov24.imagelab.model.SliderSpec;
 
@@ -20,9 +21,17 @@ public final class AppearWaveEffect implements AnimationEffect {
 
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
         double softness = parameters.get("softness");
-        double front = progress * (1 + softness);
-        int width = source.width();
         return AnimationEffectSupport.scaleByOpacity(source,
-                (x, y) -> AnimationEffectSupport.smooth((front - (double) x / width) / softness));
+                (x, y) -> AnimationEffectSupport.wave(x, source.width(), progress, softness));
+    }
+
+    public static void main(String[] args) {
+        ImageData image = ExampleImage.create();
+        AppearWaveEffect effect = new AppearWaveEffect();
+        System.out.println(effect.title());
+        for (double t : new double[]{0, 0.5, 1}) {
+            ImageData frame = effect.render(image, t, Map.of("softness", 0.1));
+            ExampleImage.show("Время: " + t, frame);
+        }
     }
 }

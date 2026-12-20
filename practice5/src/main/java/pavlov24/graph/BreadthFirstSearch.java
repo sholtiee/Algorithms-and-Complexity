@@ -1,5 +1,8 @@
 package pavlov24.graph;
 
+import pavlov24.core.Maze;
+import pavlov24.core.MazeGenerator;
+import pavlov24.presentation.MazePrinter;
 import java.util.Arrays;
 
 /** Находит кратчайший по числу рёбер путь в невзвешенном графе обходом в ширину. */
@@ -65,5 +68,14 @@ public final class BreadthFirstSearch {
         if (vertex < 0 || vertex >= graph.vertexCount()) {
             throw new IndexOutOfBoundsException("Номер вершины вне диапазона: " + vertex);
         }
+    }
+
+    public static void main(String[] args) {
+        Maze maze = MazeGenerator.generate(5, 5, 1);
+        MazeGraphAdapter graph = new MazeGraphAdapter(maze);
+        BfsResult bfs = findPath(graph.graph(), graph.idOf(maze.start()), graph.idOf(maze.goal()));
+        System.out.println("BFS: длина пути = " + bfs.pathLength());
+        System.out.println("Посещено вершин: " + bfs.visitedVertices());
+        MazePrinter.printWithPath(maze, graph.positionsForPath(bfs.path()));
     }
 }

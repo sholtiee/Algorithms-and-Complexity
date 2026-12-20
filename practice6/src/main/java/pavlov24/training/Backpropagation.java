@@ -1,5 +1,7 @@
 package pavlov24.training;
 
+import java.util.Arrays;
+
 /**
  * Обратный проход для одного примера многоклассовой сети.
  * Получает значения, уже вычисленные прямым проходом, и добавляет их градиенты
@@ -28,8 +30,8 @@ public final class Backpropagation {
         double[] outputDelta = CategoricalCrossEntropy.logitsGradient(probabilities, correctClass, batchSize);
         gradients.accumulateOutputLayer(hidden, outputDelta);
         double[] propagatedDelta = DenseLayerMath.propagateDelta(outputDelta, outputWeights);
-        double[] delta = hiddenDelta(propagatedDelta, hidden);
-        gradients.accumulateHiddenLayer(input, delta);
+        double[] hiddenError = hiddenDelta(propagatedDelta, hidden);
+        gradients.accumulateHiddenLayer(input, hiddenError);
     }
 
     /**
@@ -45,5 +47,18 @@ public final class Backpropagation {
             delta[h] = propagatedDelta[h] * ActivationFunctions.sigmoidDerivativeFromOutput(hidden[h]);
         }
         return delta;
+    }
+
+    public static void main(String[] args) {
+        // Один вход, один скрытый нейрон, два класса с равными оценками.
+        double[] input = {2};
+        double[] hidden = {0.5};
+        double[][] weights = {{1, -1}};
+        double[] probabilities = {0.5, 0.5};
+        BatchGradients gradients = new BatchGradients(1, 1, 2);
+
+        accumulateExample(input, hidden, probabilities, 0, weights, 1, gradients);
+        System.out.println("Градиент выходного слоя: " + Arrays.deepToString(gradients.outputWeightGradients()));
+        System.out.println("Градиент скрытого слоя: " + Arrays.deepToString(gradients.inputWeightGradients()));
     }
 }

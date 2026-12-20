@@ -1,3 +1,5 @@
+package practice1;
+
 import java.util.Arrays;
 
 // Задание 3: уровни доступа 0..3, устойчивая сортировка подсчетом
@@ -5,38 +7,38 @@ import java.util.Arrays;
 public class Task3 {
 
     public static void main(String[] args) {
-        int[] arr1 = {3, 0, 2, 3, 1};
-        System.out.println(Arrays.toString(arr1));
-        sort(arr1);
-        System.out.println(Arrays.toString(arr1));
-
-        int[] arr2 = {2, 2, 0, 3};
-        System.out.println(Arrays.toString(arr2));
-        sort(arr2);
-        System.out.println(Arrays.toString(arr2));
+        System.out.println("Уровни доступа: устойчивая сортировка подсчётом");
+        check(new int[]{3, 0, 2, 3, 1}, new int[]{1, 4, 2, 0, 3});
+        check(new int[]{2, 2, 0, 3}, new int[]{2, 0, 1, 3});
     }
 
-    public static void sort(int[] arr) {
-        if (arr.length == 0) return;
+    static void check(int[] levels, int[] expectedOrder) {
+        System.out.print(Arrays.toString(levels) + " -> ");
+        int[] users = sort(levels);
+        if (!Arrays.equals(users, expectedOrder)) throw new AssertionError(Arrays.toString(users));
+        System.out.println(Arrays.toString(levels) + " OK");
+        System.out.println("Номера пользователей: " + Arrays.toString(users));
+    }
 
+    // Сортируем уровни и возвращаем исходные номера пользователей.
+    public static int[] sort(int[] levels) {
         int[] count = new int[4];
-        for (int val : arr) {
-            // уровень вне 0..3 не подходит, массив не трогаем
-            if (val < 0 || val > 3) return;
-            count[val]++;
+        for (int level : levels) {
+            if (level < 0 || level > 3) throw new IllegalArgumentException("Уровень должен быть от 0 до 3");
+            count[level]++;
         }
 
-        // count[i] = где заканчивается группа уровня i
-        for (int level = 1; level < 4; level++) {
-            count[level] += count[level - 1];
-        }
+        // count[i] — позиция сразу после группы i.
+        for (int i = 1; i < count.length; i++) count[i] += count[i - 1];
 
-        // с конца, чтобы порядок внутри групп сохранился
-        int[] result = new int[arr.length];
-        for (int i = arr.length - 1; i >= 0; i--) {
-            result[--count[arr[i]]] = arr[i];
+        int[] users = new int[levels.length];
+        int[] result = new int[levels.length];
+        for (int i = levels.length - 1; i >= 0; i--) {
+            int pos = --count[levels[i]];
+            users[pos] = i;
+            result[pos] = levels[i];
         }
-
-        System.arraycopy(result, 0, arr, 0, result.length);
+        System.arraycopy(result, 0, levels, 0, levels.length);
+        return users;
     }
 }

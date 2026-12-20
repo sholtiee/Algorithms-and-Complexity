@@ -3,13 +3,44 @@ package practice4;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.StringJoiner;
 
 // Задача 4.2. Учебный план. Топологическая сортировка (алгоритм Кана)
 // Сложность O(n + m), память O(n + m)
 public class Task4 {
 
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+    public static void main(String[] args) throws java.io.IOException {
+        if (System.in.available() > 0 || (args.length > 0 && args[0].equals("--stdin"))) {
+            System.out.println(solve(new Scanner(System.in)));
+            return;
+        }
+
+        System.out.println("Порядок курсов:");
+        example("""
+                5 4
+                0 2
+                1 2
+                2 3
+                1 4
+                """, "0 1 2 4 3");
+
+        System.out.println("Цикл зависимостей:");
+        example("""
+                2 2
+                0 1
+                1 0
+                """, "CYCLE");
+    }
+
+    static void example(String input, String expected) {
+        System.out.println(input.strip());
+        String answer = solve(new Scanner(input));
+        System.out.println("Ответ: " + answer);
+        if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
+        System.out.println();
+    }
+
+    static String solve(Scanner in) {
         int n = in.nextInt();
         int m = in.nextInt();
 
@@ -25,6 +56,7 @@ public class Task4 {
             inDegree[course]++;
         }
 
+        // Начинаем с курсов без незакрытых зависимостей.
         IntQueue queue = new IntQueue(n);
         for (int v = 0; v < n; v++) {
             if (inDegree[v] == 0) {
@@ -32,11 +64,11 @@ public class Task4 {
             }
         }
 
-        int[] order = new int[n];
+        StringJoiner order = new StringJoiner(" ");
         int size = 0;
         while (!queue.isEmpty()) {
             int v = queue.poll();
-            order[size] = v;
+            order.add(String.valueOf(v));
             size++;
             for (int to : adj.get(v)) {
                 inDegree[to]--;
@@ -46,16 +78,6 @@ public class Task4 {
             }
         }
 
-        if (size < n) {
-            System.out.println("CYCLE");
-            return;
-        }
-        for (int i = 0; i < n; i++) {
-            if (i > 0) {
-                System.out.print(" ");
-            }
-            System.out.print(order[i]);
-        }
-        System.out.println();
+        return size == n ? order.toString() : "CYCLE";
     }
 }

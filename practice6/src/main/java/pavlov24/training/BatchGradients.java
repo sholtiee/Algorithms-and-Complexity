@@ -1,5 +1,7 @@
 package pavlov24.training;
 
+import java.util.Arrays;
+
 /**
  * Накопители градиентов и loss для одного mini-batch.
  * Отдельно хранит градиенты каждого набора параметров, чтобы backprop мог
@@ -65,4 +67,18 @@ public final class BatchGradients {
     public double[][] outputWeightGradients() { return outputWeightGradients; }
     /** @return градиенты bias выходного слоя */
     public double[] outputBiasGradients() { return outputBiasGradients; }
+
+    public static void main(String[] args) {
+        BatchGradients batch = new BatchGradients(1, 1, 2);
+        double[] hidden = {0.5};
+        // У двух примеров разные правильные классы.
+        double[][] probabilities = {{0.75, 0.25}, {0.5, 0.5}};
+        for (int i = 0; i < probabilities.length; i++) {
+            double[] p = probabilities[i];
+            batch.addLoss(CategoricalCrossEntropy.loss(p, i));
+            batch.accumulateOutputLayer(hidden, CategoricalCrossEntropy.logitsGradient(p, i, 2));
+        }
+        System.out.printf("Средняя ошибка двух примеров = %.4f%n", batch.meanLoss(2));
+        System.out.println("Градиент весов: " + Arrays.deepToString(batch.outputWeightGradients()));
+    }
 }

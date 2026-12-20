@@ -6,8 +6,39 @@ import java.util.Scanner;
 // Сложность O(h * w), память O(h * w)
 public class Task1 {
 
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+    public static void main(String[] args) throws java.io.IOException {
+        if (System.in.available() > 0 || (args.length > 0 && args[0].equals("--stdin"))) {
+            System.out.println(solve(new Scanner(System.in)));
+            return;
+        }
+
+        System.out.println("Робот на поле:");
+        example("""
+                5 6
+                S...#.
+                ##..#.
+                ...##.
+                .#....
+                ......
+                """, "reachable=23 maxDistance=11");
+
+        System.out.println("Старт окружён стенами:");
+        example("""
+                2 2
+                S#
+                #.
+                """, "reachable=1 maxDistance=0");
+    }
+
+    static void example(String input, String expected) {
+        System.out.println(input.strip());
+        String answer = solve(new Scanner(input));
+        System.out.println("Ответ: " + answer);
+        if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
+        System.out.println();
+    }
+
+    static String solve(Scanner in) {
         int h = in.nextInt();
         int w = in.nextInt();
         char[][] field = new char[h][];
@@ -30,6 +61,7 @@ public class Task1 {
             }
         }
 
+        // В очереди клетки идут по слоям: первый путь до клетки кратчайший.
         int reachable = 0;
         int maxDistance = 0;
         while (!queue.isEmpty()) {
@@ -52,6 +84,6 @@ public class Task1 {
             }
         }
 
-        System.out.println("reachable=" + reachable + " maxDistance=" + maxDistance);
+        return "reachable=" + reachable + " maxDistance=" + maxDistance;
     }
 }

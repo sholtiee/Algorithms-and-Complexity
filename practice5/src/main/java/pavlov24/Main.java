@@ -10,39 +10,42 @@ import pavlov24.planning.QLearningResult;
 import pavlov24.planning.ValueIteration;
 import pavlov24.planning.ValueIterationResult;
 
+import java.util.Locale;
+
 public class Main {
 
     public static void main(String[] args) {
         int[] sizes = {5, 10, 15};
         long[] seeds = {1, 2, 3};
 
-        System.out.println("| Лабиринт | seed | Метод | Длина пути | Шагов обучения | Успешных эпизодов |");
+        System.out.println("| Размер | seed | Метод | Длина пути | Шаги | Успех |");
         System.out.println("|---|---|---|---|---|---|");
         for (int size : sizes) {
             for (long seed : seeds) {
                 Maze maze = MazeGenerator.generate(size, size, seed);
-                String name = size + "x" + size;
-
-                MazeGraphAdapter mazeGraph = new MazeGraphAdapter(maze);
-                int startId = mazeGraph.idOf(maze.start());
-                int goalId = mazeGraph.idOf(maze.goal());
-                BfsResult bfs = BreadthFirstSearch.findPath(mazeGraph.graph(), startId, goalId);
-                System.out.println("| " + name + " | " + seed + " | BFS: | " + bfs.pathLength()
-                        + " | " + bfs.visitedVertices() + " | - |");
-
-                ValueIterationResult planning = new ValueIteration(maze, 0.95, 1e-6, 10_000).solve();
-                System.out.println("| " + name + " | " + seed + " | Value Iteration: | " + planning.pathLength()
-                        + " | " + planning.updates() + " | - |");
-
-                QLearningAgent agent = new QLearningAgent(
-                        maze, maze.states(), maze.start(),
-                        0.5, 0.95, 1.0, 0.995, 0.05, seed);
-                QLearningResult learning = agent.train(2_000, 4 * maze.states().length);
-                double percent = 100.0 * learning.successfulEpisodes() / learning.episodes();
-                System.out.println("| " + name + " | " + seed + " | Q-learning: | " + learning.pathLength()
-                        + " | " + learning.totalSteps() + " | "
-                        + String.format(java.util.Locale.ROOT, "%.1f", percent) + "% |");
+                compare(maze, seed);
             }
         }
+    }
+
+    static void compare(Maze maze, long seed) {
+        // Все три метода получают один и тот же лабиринт.
+        MazeGraphAdapter graph = new MazeGraphAdapter(maze);
+        int start = graph.idOf(maze.start());
+        int goal = graph.idOf(maze.goal());
+        BfsResult bfs = BreadthFirstSearch.findPath(graph.graph(), start, goal);
+
+        ValueIterationResult vi = new ValueIteration(maze, 0.95, 1e-6, 10_000).solve();
+
+        QLearningAgent agent = new QLearningAgent(maze, maze.states(), maze.start(),
+                0.5, 0.95, 1.0, 0.995, 0.05, seed);
+        QLearningResult q = agent.train(2000, 4 * maze.stateCount());
+        double percent = 100.0 * q.successfulEpisodes() / q.episodes();
+
+        String row = "| " + maze.rowCount() + "x" + maze.columnCount() + " | " + seed + " | ";
+        System.out.println(row + "BFS | " + bfs.pathLength() + " | " + bfs.visitedVertices() + " | — |");
+        System.out.println(row + "Value Iteration | " + vi.pathLength() + " | " + vi.updates() + " | — |");
+        System.out.printf(Locale.ROOT, "%sQ-learning | %d | %d | %.1f%% |%n",
+                row, q.pathLength(), q.totalSteps(), percent);
     }
 }

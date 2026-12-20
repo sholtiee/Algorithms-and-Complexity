@@ -2,42 +2,53 @@ package practice3;
 
 import java.util.Scanner;
 
-// Задача 1. Количество путей по карте пещеры вправо и вниз
-// dp[r][c] - число путей из левой верхней клетки в клетку (r, c)
-// dp[r][c] = dp[r - 1][c] + dp[r][c - 1], для клетки # dp = 0
-// Сложность O(rows * cols), память O(rows * cols)
+// Пещера. Время O(rows * cols), память O(cols).
 public class Task1 {
 
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+    public static void main(String[] args) throws java.io.IOException {
+        if (System.in.available() > 0 || (args.length > 0 && args[0].equals("--stdin"))) {
+            System.out.println(solve(new Scanner(System.in)));
+            return;
+        }
+
+        System.out.println("Пещера:");
+        example("""
+                3 3
+                ...
+                ##.
+                ...
+                """, "1");
+
+        System.out.println("Все пути перекрыты:");
+        example("""
+                2 2
+                .#
+                #.
+                """, "0");
+    }
+
+    static void example(String input, String expected) {
+        System.out.println(input.strip());
+        String answer = String.valueOf(solve(new Scanner(input)));
+        System.out.println("Ответ: " + answer);
+        if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
+        System.out.println();
+    }
+
+    static long solve(Scanner in) {
         int rows = in.nextInt();
         int cols = in.nextInt();
-        char[][] map = new char[rows][];
-        for (int r = 0; r < rows; r++) {
-            map[r] = in.next().toCharArray();
-        }
+        long[] dp = new long[cols];
+        dp[0] = 1;
 
-        long[][] dp = new long[rows][cols];
         for (int r = 0; r < rows; r++) {
+            String row = in.next();
             for (int c = 0; c < cols; c++) {
-                if (map[r][c] == '#') {
-                    dp[r][c] = 0;
-                } else if (r == 0 && c == 0) {
-                    dp[r][c] = 1;
-                } else {
-                    long fromTop = 0;
-                    long fromLeft = 0;
-                    if (r > 0) {
-                        fromTop = dp[r - 1][c];
-                    }
-                    if (c > 0) {
-                        fromLeft = dp[r][c - 1];
-                    }
-                    dp[r][c] = fromTop + fromLeft;
-                }
+                // До обновления dp[c] хранит пути сверху, а dp[c - 1] уже слева.
+                if (row.charAt(c) == '#') dp[c] = 0;
+                else if (c > 0) dp[c] += dp[c - 1];
             }
         }
-
-        System.out.println(dp[rows - 1][cols - 1]);
+        return dp[cols - 1];
     }
 }

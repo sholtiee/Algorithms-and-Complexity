@@ -4,11 +4,43 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 // Задача 3.4. Сеть датчиков. Алгоритм Краскала с DSU
-// Сложность O(m log m), память O(n + m)
+// Сложность O(n + m log(m + 1)), память O(n + m)
 public class Task3 {
 
-    public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+    public static void main(String[] args) throws java.io.IOException {
+        if (System.in.available() > 0 || (args.length > 0 && args[0].equals("--stdin"))) {
+            System.out.println(solve(new Scanner(System.in)));
+            return;
+        }
+
+        System.out.println("Сеть датчиков с петлёй:");
+        example("""
+                3 4
+                0 0 0
+                0 1 5
+                1 2 6
+                0 2 20
+                """, "cost=11 edges=2");
+
+        System.out.println("Два кабеля между датчиками 0 и 1:");
+        example("""
+                3 4
+                0 0 1
+                0 1 8
+                0 1 2
+                1 2 3
+                """, "cost=5 edges=2");
+    }
+
+    static void example(String input, String expected) {
+        System.out.println(input.strip());
+        String answer = solve(new Scanner(input));
+        System.out.println("Ответ: " + answer);
+        if (!answer.equals(expected)) throw new AssertionError("Ожидалось: " + expected);
+        System.out.println();
+    }
+
+    static String solve(Scanner in) {
         int n = in.nextInt();
         int m = in.nextInt();
         int[][] edges = new int[m][3];
@@ -24,15 +56,13 @@ public class Task3 {
         long cost = 0;
         int count = 0;
         for (int[] e : edges) {
-            if (e[0] == e[1]) {
-                continue;
-            }
+            // Петли и рёбра внутри одной компоненты union отклоняет.
             if (dsu.union(e[0], e[1])) {
                 cost += e[2];
                 count++;
             }
         }
 
-        System.out.println("cost=" + cost + " edges=" + count);
+        return "cost=" + cost + " edges=" + count;
     }
 }

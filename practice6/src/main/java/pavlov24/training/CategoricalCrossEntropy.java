@@ -1,5 +1,7 @@
 package pavlov24.training;
 
+import java.util.Arrays;
+
 /**
  * Вычисления categorical cross-entropy для многоклассовой классификации.
  * Предполагается, что вероятности получены softmax, а целевая метка задана
@@ -33,14 +35,19 @@ public final class CategoricalCrossEntropy {
      * @return новый массив градиентов; входной массив вероятностей не изменяется
      */
     public static double[] logitsGradient(double[] probabilities, int correctClass, int batchSize) {
-        double[] gradient = new double[probabilities.length];
-        for (int i = 0; i < probabilities.length; i++) {
-            gradient[i] = probabilities[i];
-        }
+        double[] gradient = probabilities.clone();
         gradient[correctClass] -= 1.0;
         for (int i = 0; i < gradient.length; i++) {
-            gradient[i] = gradient[i] / batchSize;
+            gradient[i] /= batchSize;
         }
         return gradient;
+    }
+
+    public static void main(String[] args) {
+        double[] p = {0.1, 0.7, 0.2};
+        int correct = 1;
+        System.out.println("Вероятности: " + Arrays.toString(p));
+        System.out.printf("Ошибка для класса %d = %.4f%n", correct, loss(p, correct));
+        System.out.println("Градиент: " + Arrays.toString(logitsGradient(p, correct, 1)));
     }
 }

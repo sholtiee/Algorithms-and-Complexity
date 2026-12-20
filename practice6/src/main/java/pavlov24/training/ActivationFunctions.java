@@ -34,4 +34,12 @@ public final class ActivationFunctions {
     public static double sigmoidDerivativeFromOutput(double activation) {
         return activation * (1.0 - activation);
     }
+
+    public static void main(String[] args) {
+        for (double x : new double[]{-2, 0, 2}) {
+            double y = sigmoid(x);
+            System.out.printf("x = %.0f, sigmoid = %.4f, производная = %.4f%n",
+                    x, y, sigmoidDerivativeFromOutput(y));
+        }
+    }
 }

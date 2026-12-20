@@ -1,5 +1,7 @@
 package pavlov24.planning;
 
+import pavlov24.core.MazeGenerator;
+import pavlov24.presentation.MazePrinter;
 import pavlov24.core.Action;
 import pavlov24.core.Maze;
 import pavlov24.core.Position;
@@ -138,5 +140,13 @@ public final class ValueIteration {
             stateId = maze.idOf(transition.nextState());
         }
         return new Position[0];
+    }
+
+    public static void main(String[] args) {
+        Maze maze = MazeGenerator.generate(5, 5, 1);
+        ValueIterationResult result = new ValueIteration(maze, 0.95, 1e-6, 10000).solve();
+        System.out.println("Value Iteration: длина пути = " + result.pathLength());
+        System.out.println("Проходов: " + result.sweeps() + ", обновлений: " + result.updates());
+        MazePrinter.printWithPath(maze, result.path());
     }
 }

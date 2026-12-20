@@ -1,6 +1,7 @@
 package pavlov24.training;
 
 import pavlov24.data.ArrowDataset;
+import pavlov24.data.ArrowDatasetGenerator;
 import pavlov24.data.ArrowSample;
 
 import java.util.ArrayList;
@@ -51,5 +52,15 @@ public final class EpochTrainer {
             totalLoss += loss * batch.size();
         }
         return totalLoss / samples.size();
+    }
+
+    public static void main(String[] args) {
+        ArrowDataset data = new ArrowDataset(ArrowDatasetGenerator.createDataset(8, 42));
+        DenseNeuralNetwork network = new DenseNeuralNetwork(256, 32, 4, 42);
+        EpochTrainer trainer = new EpochTrainer(network, 43);
+        for (int i = 1; i <= 5; i++) {
+            double loss = trainer.trainEpoch(data, 8, 0.15);
+            System.out.printf("Эпоха %d, средняя ошибка = %.4f%n", i, loss);
+        }
     }
 }

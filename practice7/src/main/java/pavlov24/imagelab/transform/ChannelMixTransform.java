@@ -32,4 +32,14 @@ public final class ChannelMixTransform extends AbstractImageTransform {
         }
         return result;
     }
+
+    public static void main(String[] args) {
+        ImageData image = ImageData.createRgb(1, 1);
+        Color color = new Color(200, 160, 90);
+        image.setArgb(0, 0, color.getRGB());
+        Map<String, Double> channels = Map.of("r", 0.0, "g", 50.0, "b", 100.0);
+        ImageData result = new ChannelMixTransform().apply(image, channels);
+        System.out.println("Цвет до: " + color);
+        System.out.println("Красный 0%, зелёный 50%, синий 100%: " + new Color(result.argbAt(0, 0)));
+    }
 }
