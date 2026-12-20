@@ -1,3 +1,4 @@
+// Научить агента находить выход из лабиринта методом проб и ошибок.
 package pavlov24.planning;
 
 import pavlov24.core.Maze;

@@ -1,3 +1,4 @@
+// Оценить каждую клетку и по этим оценкам построить путь к выходу.
 package pavlov24.planning;
 
 import pavlov24.core.MazeGenerator;

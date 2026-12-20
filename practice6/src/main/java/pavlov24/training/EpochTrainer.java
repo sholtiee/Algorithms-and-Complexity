@@ -1,3 +1,4 @@
+// За одну эпоху обучить сеть на всех примерах, разбив их на группы.
 package pavlov24.training;
 
 import pavlov24.data.ArrowDataset;

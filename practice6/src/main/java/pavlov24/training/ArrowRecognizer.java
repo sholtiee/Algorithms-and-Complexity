@@ -1,3 +1,4 @@
+// Обучить сеть на стрелках и проверить точность на новых примерах.
 package pavlov24.training;
 
 import pavlov24.data.ArrowDirection;

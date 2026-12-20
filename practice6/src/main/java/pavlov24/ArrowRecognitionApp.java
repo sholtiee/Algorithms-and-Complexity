@@ -1,3 +1,4 @@
+// Научить сеть определять направление нарисованной стрелки.
 package pavlov24;
 
 import pavlov24.training.ArrowRecognizer;

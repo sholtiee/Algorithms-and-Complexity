@@ -1,3 +1,4 @@
+// Вычислить градиенты весов от выходного слоя к скрытому.
 package pavlov24.training;
 
 import java.util.Arrays;

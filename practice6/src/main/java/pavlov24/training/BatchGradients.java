@@ -1,3 +1,4 @@
+// Накопить градиенты и посчитать среднюю ошибку по группе примеров.
 package pavlov24.training;
 
 import java.util.Arrays;

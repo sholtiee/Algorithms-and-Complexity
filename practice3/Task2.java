@@ -1,3 +1,4 @@
+// Найти минимальное время перелёта из города s в каждый город. Нет пути — INF.
 package practice3;
 
 import java.util.ArrayList;

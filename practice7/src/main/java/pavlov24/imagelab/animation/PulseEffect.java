@@ -1,3 +1,4 @@
+// Плавно уменьшать и восстанавливать яркость картинки в цикле.
 package pavlov24.imagelab.animation;
 
 import pavlov24.imagelab.ExampleImage;

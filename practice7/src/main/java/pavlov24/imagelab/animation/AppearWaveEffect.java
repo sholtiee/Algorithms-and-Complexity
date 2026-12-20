@@ -1,3 +1,4 @@
+// Плавно проявить картинку слева направо.
 package pavlov24.imagelab.animation;
 
 import pavlov24.imagelab.ExampleImage;

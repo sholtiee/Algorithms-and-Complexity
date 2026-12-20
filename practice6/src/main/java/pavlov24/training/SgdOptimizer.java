@@ -1,3 +1,4 @@
+// Сделать шаг против градиента, чтобы уменьшить ошибку сети.
 package pavlov24.training;
 
 import java.util.Arrays;

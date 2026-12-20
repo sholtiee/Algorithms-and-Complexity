@@ -1,3 +1,4 @@
+// Реализовать преобразования изображения и анимацию.
 package pavlov24.imagelab;
 
 import pavlov24.imagelab.ui.ImageLabFrame;

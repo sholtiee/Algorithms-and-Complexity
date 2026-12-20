@@ -1,3 +1,4 @@
+// Сравнить BFS, Value Iteration и Q-learning на разных лабиринтах.
 package pavlov24;
 
 import pavlov24.core.Maze;

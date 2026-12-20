@@ -1,3 +1,4 @@
+// Можно ли набрать ровно target баллов без повторного учёта задач?
 package practice4;
 
 import java.util.Scanner;

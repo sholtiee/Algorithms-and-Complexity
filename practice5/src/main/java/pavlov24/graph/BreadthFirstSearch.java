@@ -1,3 +1,4 @@
+// Найти выход из лабиринта за минимальное число шагов.
 package pavlov24.graph;
 
 import pavlov24.core.Maze;

@@ -1,3 +1,4 @@
+// Повернуть изображение вокруг центра на заданный угол.
 package pavlov24.imagelab.transform;
 
 import pavlov24.imagelab.ExampleImage;

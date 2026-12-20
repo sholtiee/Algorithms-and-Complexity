@@ -1,10 +1,11 @@
+// Отсортировать координаты пикселей из [0, 1) по возрастанию.
 package practice2;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-// Задание 1: координаты пикселей в [0, 1), карманная сортировка
+// Карманная сортировка.
 // При равномерном распределении в среднем O(n), в худшем O(n^2), память O(n)
 public class Task1 {
 

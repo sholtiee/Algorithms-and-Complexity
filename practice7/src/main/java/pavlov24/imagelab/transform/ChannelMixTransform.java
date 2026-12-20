@@ -1,3 +1,4 @@
+// Изменить интенсивность красного, зелёного и синего каналов по отдельности.
 package pavlov24.imagelab.transform;
 
 import pavlov24.imagelab.model.ImageData;

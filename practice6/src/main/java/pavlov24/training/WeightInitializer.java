@@ -1,3 +1,4 @@
+// Задать случайные начальные веса с учётом размера слоя.
 package pavlov24.training;
 
 import java.util.Random;

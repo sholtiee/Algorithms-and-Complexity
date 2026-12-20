@@ -1,3 +1,4 @@
+// Найти порядок прохождения курсов с учётом зависимостей или вывести CYCLE.
 package practice3;
 
 import java.util.ArrayList;

@@ -1,3 +1,4 @@
+// Вычислить ошибку классификации и её градиент по оценкам классов.
 package pavlov24.training;
 
 import java.util.Arrays;

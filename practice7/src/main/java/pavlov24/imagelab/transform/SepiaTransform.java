@@ -1,3 +1,4 @@
+// Придать изображению оттенок сепии с заданной интенсивностью.
 package pavlov24.imagelab.transform;
 
 import pavlov24.imagelab.model.ImageData;

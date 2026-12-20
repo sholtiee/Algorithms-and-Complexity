@@ -1,3 +1,4 @@
+// Размыть изображение в оттенках серого обычным или блочным умножением матриц.
 package pavlov24.imagelab.transform;
 
 import pavlov24.imagelab.ExampleImage;

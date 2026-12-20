@@ -1,3 +1,4 @@
+// Вычислить выходы нейронов и передать ошибку на предыдущий слой.
 package pavlov24.training;
 
 import java.util.Arrays;
