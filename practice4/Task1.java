@@ -1,50 +1,31 @@
 package practice4;
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-import java.util.Queue;
+import java.util.Scanner;
 
-// Задание 1: роботы на поле, обход в ширину по клеткам сетки
-// Сложность: O(h * w); память O(h * w)
+// Задача 1.6. Роботы на поле. Поиск в ширину (BFS)
+// Сложность O(h * w), память O(h * w)
 public class Task1 {
 
-    private static final int[] DR = {-1, 1, 0, 0};
-    private static final int[] DC = {0, 0, -1, 1};
-
     public static void main(String[] args) {
-        String[] field1 = {
-                "S...#.",
-                "##..#.",
-                "...##.",
-                ".#....",
-                "......"
-        };
-        System.out.println(solve(field1));
+        Scanner in = new Scanner(System.in);
+        int h = in.nextInt();
+        int w = in.nextInt();
+        char[][] field = new char[h][];
+        for (int r = 0; r < h; r++) {
+            field[r] = in.next().toCharArray();
+        }
 
-        // старт окружен стенами, достижима только сама клетка S
-        String[] field2 = {
-                ".#.",
-                "#S#",
-                ".#."
-        };
-        System.out.println(solve(field2));
-    }
+        int[] dr = {-1, 1, 0, 0};
+        int[] dc = {0, 0, -1, 1};
 
-    // Возвращает число достижимых клеток и наибольшее расстояние от S
-    public static String solve(String[] field) {
-        int h = field.length;
-        int w = field[0].length();
-
-        // dist[r][c] = -1, пока клетка не посещена
         int[][] dist = new int[h][w];
-        for (int[] row : dist) Arrays.fill(row, -1);
-
-        Queue<int[]> queue = new ArrayDeque<>();
+        IntQueue queue = new IntQueue(h * w);
         for (int r = 0; r < h; r++) {
             for (int c = 0; c < w; c++) {
-                if (field[r].charAt(c) == 'S') {
+                dist[r][c] = -1;
+                if (field[r][c] == 'S') {
                     dist[r][c] = 0;
-                    queue.add(new int[]{r, c});
+                    queue.add(r * w + c);
                 }
             }
         }
@@ -52,21 +33,25 @@ public class Task1 {
         int reachable = 0;
         int maxDistance = 0;
         while (!queue.isEmpty()) {
-            int[] cell = queue.poll();
-            int r = cell[0];
-            int c = cell[1];
+            int cell = queue.poll();
+            int r = cell / w;
+            int c = cell % w;
             reachable++;
             maxDistance = Math.max(maxDistance, dist[r][c]);
             for (int k = 0; k < 4; k++) {
-                int nr = r + DR[k];
-                int nc = c + DC[k];
-                if (nr < 0 || nr >= h || nc < 0 || nc >= w) continue;
-                if (field[nr].charAt(nc) == '#' || dist[nr][nc] != -1) continue;
+                int nr = r + dr[k];
+                int nc = c + dc[k];
+                if (nr < 0 || nr >= h || nc < 0 || nc >= w) {
+                    continue;
+                }
+                if (field[nr][nc] == '#' || dist[nr][nc] != -1) {
+                    continue;
+                }
                 dist[nr][nc] = dist[r][c] + 1;
-                queue.add(new int[]{nr, nc});
+                queue.add(nr * w + nc);
             }
         }
 
-        return "reachable=" + reachable + " maxDistance=" + maxDistance;
+        System.out.println("reachable=" + reachable + " maxDistance=" + maxDistance);
     }
 }
