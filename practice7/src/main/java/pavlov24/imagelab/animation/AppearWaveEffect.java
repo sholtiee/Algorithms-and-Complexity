@@ -1,4 +1,3 @@
-// Плавно проявить картинку слева направо.
 package pavlov24.imagelab.animation;
 
 import pavlov24.imagelab.model.ImageData;
@@ -20,8 +19,8 @@ public final class AppearWaveEffect implements AnimationEffect {
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
-        double softness = parameters.get("softness");
-        return AnimationEffectSupport.scaleByOpacity(source,
-                (x, y) -> AnimationEffectSupport.wave(x, source.width(), progress, softness));
+        // TODO: постройте коэффициент видимости для каждого пикселя по progress и softness,
+        // примените его к исходному цвету и верните новый кадр.
+        return source;
     }
 }

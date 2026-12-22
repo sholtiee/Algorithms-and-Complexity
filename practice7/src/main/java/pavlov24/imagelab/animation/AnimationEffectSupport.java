@@ -32,14 +32,8 @@ final class AnimationEffectSupport {
     /** Плавная функция перехода: сначала ограничивает аргумент, затем сглаживает края фронта. */
     static double smooth(double value) {
         double x = clamp01(value);
+        //return x * x * (3 - 2 * x);
         return (1 - Math.cos(Math.PI * x)) / 2;
-    }
-
-    static double wave(int x, int width, double progress, double softness) {
-        // Волна проходит чуть дальше правого края, чтобы последний столбец успел проявиться полностью.
-        double front = progress * (1 + softness);
-        double position = (double) x / Math.max(1, width - 1);
-        return smooth((front - position) / softness);
     }
 
     /** Ограничивает дробное значение диапазоном от 0 до 1. */

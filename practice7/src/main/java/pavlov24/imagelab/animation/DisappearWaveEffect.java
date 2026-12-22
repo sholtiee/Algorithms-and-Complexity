@@ -1,4 +1,3 @@
-// Плавно скрыть картинку слева направо.
 package pavlov24.imagelab.animation;
 
 import pavlov24.imagelab.model.ImageData;
@@ -20,8 +19,8 @@ public final class DisappearWaveEffect implements AnimationEffect {
     @Override public List<SliderSpec> parameters() { return PARAMETERS; }
 
     @Override public ImageData render(ImageData source, double progress, Map<String, Double> parameters) {
-        double softness = parameters.get("softness");
-        return AnimationEffectSupport.scaleByOpacity(source,
-                (x, y) -> 1 - AnimationEffectSupport.wave(x, source.width(), progress, softness));
+        // TODO: реализуйте волну исчезновения. Можно использовать маску появления
+        // и вычислять видимость как 1 - mask.
+        return source;
     }
 }
