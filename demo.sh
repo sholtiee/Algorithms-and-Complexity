@@ -12,7 +12,10 @@ done
 
 number=${1:-all}
 case "$number" in
-    all) for i in {2..7}; do "$0" "$i"; done; exit ;;
+    all)
+        for i in {2..5}; do "$0" "$i"; done
+        echo "Приложения с интерфейсом: ./demo.sh 6 и ./demo.sh 7"
+        exit ;;
     2|3|4) dir="practice$number" ;;
     5|6|7) dir="practice$number/src/main/java" ;;
     *) echo "Запуск: ./demo.sh [2–7]"; exit 1 ;;
@@ -36,18 +39,6 @@ case "$number" in
             done
         fi ;;
     5) run "pavlov24.${2:-Main}" ;;
-    6) if [[ ${2:-} == gui ]]; then
-           run pavlov24.ArrowRecognitionApp practice6/data
-       else
-           run "pavlov24.training.${2:-ArrowRecognizer}"
-       fi ;;
-    7) if [[ ${2:-} == gui ]]; then
-           run pavlov24.imagelab.ImageLabApp
-       elif [[ -n ${2:-} ]]; then
-           run "pavlov24.imagelab.$2"
-       else
-           for task in transform.{ChannelMix,MatrixBlur,Rotation,Sepia}Transform animation.{AppearWave,DisappearWave,Pulse}Effect; do
-               run "pavlov24.imagelab.$task"
-           done
-       fi ;;
+    6) run pavlov24.ArrowRecognitionApp practice6/data ;;
+    7) run pavlov24.imagelab.ImageLabApp ;;
 esac

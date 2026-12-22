@@ -1,7 +1,6 @@
 // Размыть изображение в оттенках серого обычным или блочным умножением матриц.
 package pavlov24.imagelab.transform;
 
-import pavlov24.imagelab.ExampleImage;
 import pavlov24.imagelab.model.ImageData;
 
 import java.awt.Color;
@@ -56,21 +55,5 @@ public final class MatrixBlurTransform extends AbstractImageTransform {
             }
         }
         return image;
-    }
-
-    public static void main(String[] args) {
-        ImageData image = ExampleImage.create();
-        ExampleImage.show("Исходная яркость", image);
-        MatrixBlurTransform blur = new MatrixBlurTransform();
-        ImageData simple = blur.apply(image, Map.of("radius", 1.0, "algorithm", 0.0));
-        ImageData blocked = blur.apply(image, Map.of("radius", 1.0, "algorithm", 1.0));
-        ExampleImage.show("Обычное умножение", simple);
-        ExampleImage.show("Блочное умножение", blocked);
-        for (int y = 0; y < image.height(); y++) {
-            for (int x = 0; x < image.width(); x++) {
-                if (simple.argbAt(x, y) != blocked.argbAt(x, y)) throw new AssertionError("Разные результаты");
-            }
-        }
-        System.out.println("Результаты совпали.");
     }
 }

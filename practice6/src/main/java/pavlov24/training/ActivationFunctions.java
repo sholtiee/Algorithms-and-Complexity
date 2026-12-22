@@ -37,13 +37,4 @@ public final class ActivationFunctions {
         // Решение: считаем производную по готовому выходу сигмоиды, не вызывая exp повторно.
         return activation * (1.0 - activation);
     }
-
-    // Пример: при x = 0 сигмоида равна 0.5, а её производная — 0.25.
-    public static void main(String[] args) {
-        for (double x : new double[]{-2, 0, 2}) {
-            double y = sigmoid(x);
-            System.out.printf("x = %.0f, sigmoid = %.4f, производная = %.4f%n",
-                    x, y, sigmoidDerivativeFromOutput(y));
-        }
-    }
 }

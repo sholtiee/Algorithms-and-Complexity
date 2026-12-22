@@ -1,8 +1,6 @@
 // Вычислить ошибку классификации и её градиент по оценкам классов.
 package pavlov24.training;
 
-import java.util.Arrays;
-
 /**
  * Вычисления categorical cross-entropy для многоклассовой классификации.
  * Предполагается, что вероятности получены softmax, а целевая метка задана
@@ -44,14 +42,5 @@ public final class CategoricalCrossEntropy {
             gradient[i] /= batchSize;
         }
         return gradient;
-    }
-
-    // Пример: верный класс имеет индекс 1, поэтому ошибка равна −ln(0.7).
-    public static void main(String[] args) {
-        double[] p = {0.1, 0.7, 0.2};
-        int correct = 1;
-        System.out.println("Вероятности: " + Arrays.toString(p));
-        System.out.printf("Ошибка для класса %d = %.4f%n", correct, loss(p, correct));
-        System.out.println("Градиент: " + Arrays.toString(logitsGradient(p, correct, 1)));
     }
 }

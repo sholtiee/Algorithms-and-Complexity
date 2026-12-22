@@ -1,7 +1,6 @@
 // Плавно скрыть картинку слева направо.
 package pavlov24.imagelab.animation;
 
-import pavlov24.imagelab.ExampleImage;
 import pavlov24.imagelab.model.ImageData;
 import pavlov24.imagelab.model.SliderSpec;
 
@@ -24,15 +23,5 @@ public final class DisappearWaveEffect implements AnimationEffect {
         double softness = parameters.get("softness");
         return AnimationEffectSupport.scaleByOpacity(source,
                 (x, y) -> 1 - AnimationEffectSupport.wave(x, source.width(), progress, softness));
-    }
-
-    public static void main(String[] args) {
-        ImageData image = ExampleImage.create();
-        DisappearWaveEffect effect = new DisappearWaveEffect();
-        System.out.println(effect.title());
-        for (double t : new double[]{0, 0.5, 1}) {
-            ImageData frame = effect.render(image, t, Map.of("softness", 0.1));
-            ExampleImage.show("Время: " + t, frame);
-        }
     }
 }

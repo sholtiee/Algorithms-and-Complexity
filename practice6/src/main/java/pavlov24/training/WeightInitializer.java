@@ -30,12 +30,4 @@ public final class WeightInitializer {
             }
         }
     }
-
-    // Пример: фиксируем seed, чтобы при каждом запуске получать одни и те же веса.
-    public static void main(String[] args) {
-        double[][] weights = new double[2][3];
-        fillGaussian(weights, 2, 3, new Random(42));
-        System.out.println("Начальные веса для 2 входов и 3 нейронов:");
-        for (double[] row : weights) System.out.printf("%.3f  %.3f  %.3f%n", row[0], row[1], row[2]);
-    }
 }

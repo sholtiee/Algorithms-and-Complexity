@@ -1,7 +1,6 @@
 // Плавно уменьшать и восстанавливать яркость картинки в цикле.
 package pavlov24.imagelab.animation;
 
-import pavlov24.imagelab.ExampleImage;
 import pavlov24.imagelab.model.ImageData;
 import pavlov24.imagelab.model.SliderSpec;
 
@@ -25,15 +24,5 @@ public final class PulseEffect implements AnimationEffect {
         // За один период яркость меняется от 1 до 1 - strength и обратно.
         double brightness = 1 - strength * (1 - Math.cos(2 * Math.PI * progress)) / 2;
         return AnimationEffectSupport.scaleByOpacity(source, (x, y) -> brightness);
-    }
-
-    public static void main(String[] args) {
-        ImageData image = ExampleImage.create();
-        PulseEffect effect = new PulseEffect();
-        System.out.println(effect.title());
-        for (double t : new double[]{0, 0.5, 1}) {
-            ImageData frame = effect.render(image, t, Map.of("strength", 0.5));
-            ExampleImage.show("Время: " + t, frame);
-        }
     }
 }
