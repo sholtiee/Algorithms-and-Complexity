@@ -16,6 +16,7 @@ public final class ArrowRecognitionApp {
 
     public static void main(String[] args) throws Exception {
         Path dataDirectory = args.length > 0 ? Path.of(args[0]) : Path.of("data");
+        // Дополнение: при запуске из корня репозитория наборы стрелок лежат в practice6/data.
         if (args.length == 0 && Files.isDirectory(Path.of("practice6/data"))) {
             dataDirectory = Path.of("practice6/data");
         }

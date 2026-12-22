@@ -43,6 +43,7 @@ public final class EpochTrainer {
      */
     public synchronized double trainEpoch(ArrowDataset dataset, int batchSize, double learningRate) {
         if (batchSize < 1) throw new IllegalArgumentException("batchSize должен быть >= 1");
+        // Решение: перемешиваем копию выборки и за эпоху один раз обрабатываем каждый пример.
         List<ArrowSample> samples = new ArrayList<>(dataset.samples());
         Collections.shuffle(samples, shuffleRandom);
         double totalLoss = 0.0;
@@ -56,6 +57,7 @@ public final class EpochTrainer {
         return totalLoss / samples.size();
     }
 
+    // Пример: 32 рисунка по 8 в пакете дают 4 обновления весов за эпоху.
     public static void main(String[] args) {
         ArrowDataset data = new ArrowDataset(ArrowDatasetGenerator.createDataset(8, 42));
         DenseNeuralNetwork network = new DenseNeuralNetwork(256, 32, 4, 42);

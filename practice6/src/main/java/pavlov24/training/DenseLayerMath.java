@@ -22,6 +22,7 @@ public final class DenseLayerMath {
      */
     public static double[] affine(double[] input, double[][] weights, double[] bias) {
         double[] output = new double[bias.length];
+        // Решение: к смещению каждого нейрона прибавляем его входы, умноженные на веса связей.
         for (int neuron = 0; neuron < bias.length; neuron++) {
             double sum = bias[neuron];
             for (int i = 0; i < input.length; i++) {
@@ -43,6 +44,7 @@ public final class DenseLayerMath {
     public static void accumulateWeightGradient(double[][] gradient, double[] input, double[] delta) {
         for (int i = 0; i < input.length; i++) {
             for (int neuron = 0; neuron < delta.length; neuron++) {
+                // Решение: вклад примера в градиент веса — значение входа, умноженное на delta нейрона.
                 gradient[i][neuron] += input[i] * delta[neuron];
             }
         }
@@ -59,6 +61,7 @@ public final class DenseLayerMath {
      */
     public static double[] propagateDelta(double[] delta, double[][] weights) {
         double[] propagated = new double[weights.length];
+        // Решение: для каждого входа суммируем вклад всех нейронов, с которыми он связан.
         for (int i = 0; i < weights.length; i++) {
             double sum = 0.0;
             for (int neuron = 0; neuron < delta.length; neuron++) {
@@ -69,6 +72,7 @@ public final class DenseLayerMath {
         return propagated;
     }
 
+    // Пример: для первого нейрона получаем 1 + 2 × 1 + 3 × 3 = 12.
     public static void main(String[] args) {
         double[] input = {2, 3};
         double[][] weights = {{1, 2}, {3, 4}};

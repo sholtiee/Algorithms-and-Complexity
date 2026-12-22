@@ -22,6 +22,7 @@ public final class WeightInitializer {
      * @param random генератор нормальных случайных чисел
      */
     public static void fillGaussian(double[][] weights, int fanIn, int fanOut, Random random) {
+        // Решение: даём нейронам разные начальные веса. Чем больше связей, тем меньше их масштаб.
         double scale = Math.sqrt(2.0 / (fanIn + fanOut));
         for (int i = 0; i < weights.length; i++) {
             for (int j = 0; j < weights[i].length; j++) {
@@ -30,6 +31,7 @@ public final class WeightInitializer {
         }
     }
 
+    // Пример: фиксируем seed, чтобы при каждом запуске получать одни и те же веса.
     public static void main(String[] args) {
         double[][] weights = new double[2][3];
         fillGaussian(weights, 2, 3, new Random(42));

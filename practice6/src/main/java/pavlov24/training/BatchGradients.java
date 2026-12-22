@@ -36,11 +36,13 @@ public final class BatchGradients {
 
     /** Добавляет loss одного примера к сумме batch. */
     public void addLoss(double sampleLoss) {
+        // Решение: суммируем ошибки всех примеров, чтобы в конце найти среднее.
         totalLoss += sampleLoss;
     }
 
     /** Добавляет градиенты выходных весов и bias текущего примера. */
     public void accumulateOutputLayer(double[] hidden, double[] outputDelta) {
+        // Решение: для смещения берём саму delta, для веса умножаем её на выход скрытого нейрона.
         for (int o = 0; o < outputDelta.length; o++) {
             outputBiasGradients[o] += outputDelta[o];
         }
@@ -49,6 +51,7 @@ public final class BatchGradients {
 
     /** Добавляет градиенты скрытых весов и bias текущего примера. */
     public void accumulateHiddenLayer(double[] input, double[] hiddenDelta) {
+        // Решение: у скрытого слоя входы — пиксели, поэтому их значения участвуют в градиентах весов.
         for (int h = 0; h < hiddenDelta.length; h++) {
             hiddenBiasGradients[h] += hiddenDelta[h];
         }
@@ -57,6 +60,7 @@ public final class BatchGradients {
 
     /** @param batchSize число примеров; @return средний loss mini-batch */
     public double meanLoss(int batchSize) {
+        // Решение: делим на фактическое число примеров, даже если пакет неполный.
         return totalLoss / batchSize;
     }
 
@@ -69,10 +73,10 @@ public final class BatchGradients {
     /** @return градиенты bias выходного слоя */
     public double[] outputBiasGradients() { return outputBiasGradients; }
 
+    // Пример: собираем вклад двух примеров с разными правильными ответами.
     public static void main(String[] args) {
         BatchGradients batch = new BatchGradients(1, 1, 2);
         double[] hidden = {0.5};
-        // У двух примеров разные правильные классы.
         double[][] probabilities = {{0.75, 0.25}, {0.5, 0.5}};
         for (int i = 0; i < probabilities.length; i++) {
             double[] p = probabilities[i];

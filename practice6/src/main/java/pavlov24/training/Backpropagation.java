@@ -28,6 +28,7 @@ public final class Backpropagation {
     public static void accumulateExample(double[] input, double[] hidden, double[] probabilities,
                                          int correctClass, double[][] outputWeights, int batchSize,
                                          BatchGradients gradients) {
+        // Решение: сначала считаем градиенты на выходе, затем передаём ошибку в скрытый слой.
         double[] outputDelta = CategoricalCrossEntropy.logitsGradient(probabilities, correctClass, batchSize);
         gradients.accumulateOutputLayer(hidden, outputDelta);
         // Скрытый нейрон влияет на несколько выходов. Складываем их ошибки с весами его связей.
@@ -45,14 +46,15 @@ public final class Backpropagation {
      */
     public static double[] hiddenDelta(double[] propagatedDelta, double[] hidden) {
         double[] delta = new double[hidden.length];
+        // Решение: производная сигмоиды показывает, насколько выход нейрона чувствителен к изменению входа.
         for (int h = 0; h < hidden.length; h++) {
             delta[h] = propagatedDelta[h] * ActivationFunctions.sigmoidDerivativeFromOutput(hidden[h]);
         }
         return delta;
     }
 
+    // Пример: у двух классов равные шансы. Смотрим, как верная метка 0 влияет на оба слоя.
     public static void main(String[] args) {
-        // Один вход, один скрытый нейрон, два класса с равными оценками.
         double[] input = {2};
         double[] hidden = {0.5};
         double[][] weights = {{1, -1}};

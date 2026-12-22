@@ -19,6 +19,7 @@ public final class Softmax {
      */
     public static double[] probabilities(double[] logits) {
         double[] probabilities = new double[logits.length];
+        // Решение: вычитаем максимум из всех оценок: вероятности те же, а exp не переполняется.
         double max = logits[0];
         for (int i = 1; i < logits.length; i++) {
             if (logits[i] > max) {
@@ -36,6 +37,7 @@ public final class Softmax {
         return probabilities;
     }
 
+    // Пример: даже для больших оценок сумма вероятностей должна быть близка к 1.
     public static void main(String[] args) {
         double[] logits = {1000, 1001, 1002};
         double[] p = probabilities(logits);

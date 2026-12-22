@@ -83,6 +83,7 @@ public final class ArrowRecognizer {
     /** @return независимый снимок матриц весов для UI */
     public NetworkWeights weightsSnapshot() { return network.weightsSnapshot(); }
 
+    // Пример: обучаем сеть на одном наборе стрелок, а точность проверяем на другом.
     public static void main(String[] args) throws IOException {
         Path data = Files.isDirectory(Path.of("practice6/data")) ? Path.of("practice6/data") : Path.of("data");
         ArrowDataset train = ArrowDataset.loadCsv(data.resolve("arrows-train.csv"));

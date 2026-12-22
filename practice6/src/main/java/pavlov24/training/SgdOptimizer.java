@@ -21,6 +21,7 @@ public final class SgdOptimizer {
      * @param learningRate положительный размер шага оптимизации
      */
     public static void update(double[][] parameters, double[][] gradients, double learningRate) {
+        // Решение: каждую строку матрицы весов обновляем тем же методом, что и вектор смещений.
         for (int i = 0; i < parameters.length; i++) {
             update(parameters[i], gradients[i], learningRate);
         }
@@ -35,11 +36,13 @@ public final class SgdOptimizer {
      * @param learningRate положительный размер шага оптимизации
      */
     public static void update(double[] parameters, double[] gradients, double learningRate) {
+        // Решение: градиент указывает в сторону роста ошибки, поэтому идём в обратную сторону.
         for (int i = 0; i < parameters.length; i++) {
             parameters[i] -= learningRate * gradients[i];
         }
     }
 
+    // Пример: при шаге 0.1 и градиенте 0.5 вес уменьшится на 0.05.
     public static void main(String[] args) {
         double[] weights = {1, 2};
         double[] gradient = {0.5, -0.5};
